@@ -552,6 +552,8 @@ let dlCarico = 0;   // numero dell'ultima richiesta: una risposta più vecchia (
 const PDF_PC = { bucket: BUCKET_BRIDGE, file: 'CORE-54_Mini_PC_Configurazione.pdf', nome: 'CORE-54 · Istruzioni per configurare il PC', desc: 'Come scegliere e preparare il PC per la Modalità Assistita: requisiti, installazione, accesso da remoto.' };
 // Manuale: mostrato tra le Guide, ma nel bucket "riservato" (stesso permesso delle strategie).
 const PDF_MANUALE = { bucket: BUCKET_RISERVATO, file: 'CORE-54_Manuale.pdf', nome: 'Manuale CORE-54 · valido per tutte le Prop', desc: 'Modalità Automatica e Assistita: configurazione, utilizzo, buone pratiche, reset, Nuova Prop e payout.' };
+// Guida Rise (04/12/2026): stesso bucket e stesso permesso del Manuale.
+const PDF_RISE = { bucket: BUCKET_RISERVATO, file: 'CORE-54_Vademecum_Rise.pdf', nome: 'Rise · come aprire il conto per i payout', desc: 'Passo per passo con le schermate: invito, verifica identità, passkey, firma, costi di prelievo.' };
 const PDF_STRATEGIE = [
   // 01/12/2026 Piano C: una scheda per Prop (il Manuale comune sta nelle Guide, PDF_MANUALE)
   { bucket: BUCKET_RISERVATO, file: 'CORE-54_Scheda_FundedNext_100K.pdf', nome: 'FundedNext · Stellar 1-Step · 100K', desc: 'Riassunto, regole, acquisto e mappe della strategia.' },
@@ -604,10 +606,11 @@ async function caricaDownload() {
   }
   const pc = `<div class="dl-item">${rigaFile('📄', PDF_PC.nome, bridgeOk ? esc(PDF_PC.desc) : t('dl.locked_pc'), bridgeOk ? bottonePdf(PDF_PC) : bloccato, !bridgeOk)}<div class="dl-err"></div></div>`;
   const manuale = `<div class="dl-item">${rigaFile('📘', PDF_MANUALE.nome, strategieOk ? esc(PDF_MANUALE.desc) : t('dl.locked_man'), strategieOk ? bottonePdf(PDF_MANUALE) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`;
+  const rise = `<div class="dl-item">${rigaFile('📄', PDF_RISE.nome, esc(PDF_RISE.desc), strategieOk ? bottonePdf(PDF_RISE) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`;
   const strat = PDF_STRATEGIE.map(p => `<div class="dl-item">${rigaFile('📄', p.nome, strategieOk ? esc(p.desc) : t('dl.locked_strat'), strategieOk ? bottonePdf(p) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`).join('');
   box.innerHTML = `
     <div class="dl-grp">${t('dl.sec_bridge')}</div><div class="dl-list">${bridge}</div>
-    <div class="dl-grp">${t('dl.sec_pc')}</div><div class="dl-list">${manuale}${pc}</div>
+    <div class="dl-grp">${t('dl.sec_pc')}</div><div class="dl-list">${manuale}${pc}${rise}</div>
     <div class="dl-grp">${t('dl.sec_strat')}</div><div class="dl-list">${strat}</div>`;
   if (bridgeOk) $('dl-btn').addEventListener('click', () => scaricaFile($('dl-btn'), BUCKET_BRIDGE, ril.file_nome));
   box.querySelectorAll('button[data-file]').forEach(b => b.addEventListener('click', () => scaricaFile(b, b.dataset.bucket, b.dataset.file)));
