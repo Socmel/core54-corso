@@ -604,10 +604,10 @@ async function caricaDownload() {
         ${novita ? `<div class="dl-novita" style="margin-top:0"><b>${t('dl.novita')} ${esc(ril.versione)}:</b> ${esc(novita)}</div>` : ''}
         <div class="dl-nota">${t('dl.nota')}</div></div></details></div>`;
   }
-  const pc = `<div class="dl-item">${rigaFile('📄', PDF_PC.nome, bridgeOk ? esc(PDF_PC.desc) : t('dl.locked_pc'), bridgeOk ? bottonePdf(PDF_PC) : bloccato, !bridgeOk)}<div class="dl-err"></div></div>`;
+  const pc = `<div class="dl-item">${rigaFile('📘', PDF_PC.nome, bridgeOk ? esc(PDF_PC.desc) : t('dl.locked_pc'), bridgeOk ? bottonePdf(PDF_PC) : bloccato, !bridgeOk)}<div class="dl-err"></div></div>`;
   const manuale = `<div class="dl-item">${rigaFile('📘', PDF_MANUALE.nome, strategieOk ? esc(PDF_MANUALE.desc) : t('dl.locked_man'), strategieOk ? bottonePdf(PDF_MANUALE) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`;
-  const rise = `<div class="dl-item">${rigaFile('📄', PDF_RISE.nome, esc(PDF_RISE.desc), strategieOk ? bottonePdf(PDF_RISE) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`;
-  const strat = PDF_STRATEGIE.map(p => `<div class="dl-item">${rigaFile('📄', p.nome, strategieOk ? esc(p.desc) : t('dl.locked_strat'), strategieOk ? bottonePdf(p) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`).join('');
+  const rise = `<div class="dl-item">${rigaFile('📘', PDF_RISE.nome, esc(PDF_RISE.desc), strategieOk ? bottonePdf(PDF_RISE) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`;
+  const strat = PDF_STRATEGIE.map(p => `<div class="dl-item">${rigaFile('📊', p.nome, strategieOk ? esc(p.desc) : t('dl.locked_strat'), strategieOk ? bottonePdf(p) : bloccato, !strategieOk)}<div class="dl-err"></div></div>`).join('');
   box.innerHTML = `
     <div class="dl-grp">${t('dl.sec_bridge')}</div><div class="dl-list">${bridge}</div>
     <div class="dl-grp">${t('dl.sec_pc')}</div><div class="dl-list">${manuale}${pc}${rise}</div>
